@@ -1,0 +1,392 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    text-decoration: none;
+    list-style-type: none;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: linear-gradient(365deg, rgb(5, 66, 51), black, rgb(126, 189, 173), rgb(5, 66, 51));
+}
+
+header {
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+    height: 50px;
+    display: flex;
+    border-radius: 20px;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgb(5, 66, 51);
+    box-shadow: 0px 0px 10px 5px rgb(126, 189, 173);
+    animation: animate 3s ease-in;
+}
+
+@keyframes animate {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translateY(0px);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/* @keyframes moveUpDown {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+} */
+
+#sitetext {
+    color: rgb(126, 189, 173);
+}
+
+
+.slider-container {
+    display: flex;
+}
+
+.slider-container:hover {
+    #button {
+        border: 1px solid rgb(4, 48, 37);
+        color: rgb(4, 48, 37);
+        font-size: 1rem;
+    }
+}
+
+
+.slide {
+    width: 100%;
+    height: 81vh;
+    position: absolute;
+    display: none;
+}
+
+.slider-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+}
+
+
+.def {
+    display: flex;
+    width: 100%;
+    height: 80vh;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+#button {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    width: 80px;
+    height: 80px;
+    background-color: transparent;
+    color: transparent;
+    border: none;
+    background-size: 400% 400%;
+    border-radius: 50%;
+    padding: 10px;
+    position: relative;
+    animation: syk 3s ease-in infinite;
+    cursor: pointer;
+}
+
+#button:hover {
+    border: none !important;
+    color: rgb(5, 189, 173);
+    background-image: linear-gradient(280deg, rgb(126, 189, 173), rgb(5, 66, 51), black);
+}
+
+@keyframes syk {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.d {
+    height: 100px;
+}
+
+.movieSection {
+    flex-direction: column;
+    place-items: center;
+}
+
+
+.mText {
+    width: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    background-color: black;
+    color: rgb(126, 189, 173);
+    margin-top: 2rem;
+
+}
+
+
+
+.movieCardCont {
+    padding-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    justify-content: center;
+    width: 100%;
+    height: fit-content;
+}
+
+.movieCard {
+    border-radius: 20px;
+    background-color: rgb(34, 78, 75);
+    height: fit-content;
+    min-height: 360px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    place-items: center;
+    padding: 20px;
+    cursor: pointer;
+}
+
+.movieCard:hover {
+    animation: transform 3s ease-in;
+    transition: transform 3s ease-in;
+    box-shadow: 0px 0px 5px 10px rgb(174, 212, 203);
+}
+
+@keyframes transform {
+    20% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1.03);
+    }
+}
+
+.moviePic {
+    width: 250px;
+    height: fit-content;
+    min-height: 360px;
+}
+
+.movieCard img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.two {
+    width: 270px;
+    height: 40px;
+    background-size: 400% 400%;
+    background-image: linear-gradient(280deg, rgb(126, 189, 173), rgb(5, 66, 51), black);
+    color: aqua;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 13px;
+    border-radius: 20px;
+    animation: syk 3s ease-in infinite;
+    font-size: 13px;
+    padding: 10px;
+}
+
+.modalCont {
+    background-color: black;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+    position: fixed;
+    inset: 0;
+    cursor: pointer;
+}
+
+.modalCont.show {
+    display: flex;
+}
+
+.modalCard {
+    width: 70%;
+    height: 80%;
+    position: relative;
+    border-radius: 20px;
+    animation: anim 5s ease-in infinite;
+}
+
+
+@keyframes anim {
+
+    0%,
+    100% {
+        transform: translateY(-10);
+    }
+
+    50% {
+        transform: translateY(-20px);
+        /* Moves the card up */
+    }
+}
+
+.modalCard img {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+}
+
+.showDetail {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.name {
+    margin-top: 2rem;
+    margin-bottom: 5rem;
+    font-size: 2rem;
+    color: gold;
+}
+
+.seasons {
+    width: 400px;
+    background-image: linear-gradient(280deg, rgb(34, 78, 75), rgb(5, 66, 51), black);
+    background-size: 400% 400%;
+    animation: syk 4s ease-in infinite;
+    display: flex;
+    padding: 20px;
+    justify-content: space-between;
+    color: silver;
+    font-size: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+#season,
+#episode {
+    color: black;
+    background-color: gold;
+    border-radius: 70px;
+    padding: 10px;
+}
+
+.descrip {
+    margin-top: 1rem;
+    background-image: linear-gradient(280deg,  rgb(34, 78, 75), rgb(5, 66, 51), black);
+    width: 400px;
+    max-width: 400px;
+    color: gold;
+    display: flex;
+    flex-direction: column;
+    word-wrap: break-word;
+    border-radius: 20px;
+    padding: 10px;
+    gap: 1rem;
+    background-size: 400% 400%;
+    animation: syk 4s ease-in infinite;
+}
+
+.descrip h1 {
+    color: silver;
+}
+
+.both {
+    display: flex;
+    width: 350px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    width: 200px;
+    color: silver;
+    border-radius: 10px;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    background-image: linear-gradient(280deg, rgb(34, 78, 75), rgb(5, 66, 51), black);
+    background-size: 400% 400%;
+    animation: syk 4s ease-in infinite;
+}
+
+#rate {
+    color: black;
+    background-color: gold;
+    font-size: 2rem;
+    padding: 11px;
+    border-radius: 10px;
+}
+
+
+#cancel {
+    font-size: 3rem;
+    color: black;
+    background-color: rgb(240, 236, 7, 0.2);
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.marquee h1 {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 10s linear infinite;
+}
+
+@keyframes scroll-left {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
